@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shamor · Private recording and transcription</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header>
+<div class="brand"><span class="logo" id="logoMark">S</span><div>Shamor<small id="tagline">Your voice. Stays with you.</small></div></div>
+<div class="header-tools"><div class="lang" role="group" aria-label="Language"><button type="button" id="langEn" class="secondary active">English</button><button type="button" id="langHe" class="secondary">עברית</button></div><span class="pill" id="localPill">● Local processing only</span></div>
+</header>
+<main>
+<section class="intro"><div><span class="eyebrow" id="eyebrow">Ideas · meetings · personal notes</span><h1 id="headline">Some things<br>stay with you.</h1><p id="introText">Record, transcribe and edit on your computer — without sending the recording to an external AI service.</p></div><aside><b id="asideTitle">Private workspace</b><p id="asideText">Audio is processed on this computer. The app does not save recordings or documents automatically. After the model is installed, you can work offline.</p><span id="modelStatus">Checking the local model…</span></aside></section>
+<div class="notice" id="notice">Preview build · transcription can miss names, numbers and words. Check the text against the recording before saving or sharing.</div>
+<section id="setupCard" class="card setup" hidden>
+<div class="cardhead"><span class="step">00</span><h2 id="setupTitle">Install the transcription model</h2><span class="draft" id="setupState">Not installed</span></div>
+<p id="setupIntro">Setup downloads the transcription model to this computer only. Recordings and transcripts are not uploaded. After a successful install you can work without the internet.</p>
+<p class="hint" id="setupHint">The sizes below are estimates, not a progress meter. During download, only measured bytes are shown.</p>
+<fieldset id="modelChoices">
+<label><input type="radio" name="modelChoice" value="base"> <span id="modelBase">base · about 150 MB · smaller, limited accuracy</span></label>
+<label><input type="radio" name="modelChoice" value="small" checked> <span id="modelSmall">small · about 500 MB · a practical starting point</span></label>
+<label><input type="radio" name="modelChoice" value="medium"> <span id="modelMedium">medium · about 1.5 GB · slower and needs more memory</span></label>
+</fieldset>
+<div class="actions setup-actions"><button id="installModel" type="button">Install model</button><button id="cancelInstall" class="secondary" type="button" hidden>Cancel install</button></div>
+<p id="setupDetail" class="hint">Choose a model and press install. You can still edit text before the model is ready.</p>
+</section>
+<div class="workspace">
+<section class="card"><div class="cardhead"><span class="step">01</span><h2 id="recordTitle">Dictation and transcript</h2><span id="timer">00:00</span></div>
+<p class="hint" id="recordHint">A quiet room works best. Up to 10 minutes, or a file up to 64 MB.</p>
+<div class="recordbox"><div id="recordIndicator">◉</div><p id="recordLabel">What do you want to keep?</p><div class="actions"><button id="record">Start recording</button><button id="stop" class="secondary" disabled>Stop recording</button></div></div>
+<p class="hint" id="micHelp">If the browser blocked the microphone, click the lock or tune icon in the address bar, allow Microphone for this page, then press Start recording again.</p>
+<div class="upload"><label for="file" id="fileLabel">Or choose an audio file from this computer</label><input id="file" type="file" accept="audio/*,.webm,.m4a,.wav,.mp3,.ogg"></div>
+<audio id="playback" controls hidden></audio><button id="transcribe" disabled>Transcribe on my computer</button>
+<label for="transcript" id="transcriptLabel">Original transcript — you can correct it</label><textarea id="transcript" rows="9" placeholder="The transcript appears here. You can also type or paste a dictation."></textarea>
+<details><summary id="sectionsHelpTitle">How do sections work?</summary><p id="sectionsHelp">Add headings with a colon in the transcript: נושא:, רקע:, רעיונות:, נקודות חשובות:, החלטות:, משימות:, שאלות פתוחות:, המשך:. The app splits the text at those headings and keeps your wording. Without headings, the text stays in one section.</p></details>
+<div id="uncertain"></div><button id="organize" class="wide secondary">Create a draft from the transcript</button></section>
+<section class="card"><div class="cardhead"><span class="step">02</span><h2 id="docTitle">Your private document</h2><span class="draft" id="draftLabel">Not created</span></div>
+<div id="empty"><span>▤</span><h3 id="emptyTitle">Your document will appear here</h3><p id="emptyText">After transcription, create a draft and review it.</p></div><div id="sections"></div>
+<div class="approval"><label><input type="checkbox" id="approved" disabled> <span id="approveLabel">I checked the document against the dictation, corrected what was needed, and approve its content.</span></label></div>
+<div class="actions"><button id="export" disabled>Save TXT</button><button id="print" class="secondary" disabled>Print / PDF</button></div><p class="hint" id="exportHint">The exported file may contain private information. Save it in a local folder that is not synced to the cloud.</p>
+</section></div>
+<div class="bottom"><button id="clear" class="danger">Clear recording and draft</button><span id="noSave">No automatic saving · closing or refreshing removes the draft from the app</span></div>
+<p id="status" role="status" aria-live="polite">Waiting for a dictation</p>
+<footer id="footer">Shamor / Private local transcription · no cloud service or user account</footer>
+</main><script src="/i18n.js"></script><script src="/app.js"></script>
+</body></html>

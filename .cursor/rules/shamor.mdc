@@ -1,0 +1,9 @@
+---
+description: Project identity and local-only constraints for Shamor
+alwaysApply: true
+---
+
+This repository is Shamor: a local, private, Hebrew-first recording and transcription app.
+Read and follow the root AGENTS.md. For continuation, read docs/HANDOFF.md and docs/ROADMAP.md, then inspect the actual source.
+Keep audio/transcripts on the user's machine; no external model API, cloud fallback, analytics or implicit uploads.
+Continue the existing implementation. Treat roadmap items as planned until implemented and tested. Do not claim universal compatibility or completed native installers without validation.
